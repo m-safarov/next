@@ -1,0 +1,26 @@
+{
+  "Profile": {
+    "name": "Safarov Mansur",
+    "city": "Dushanbe",
+    "aboutTitle": "About me",
+    "aboutText": "I’m Mansur, a frontend developer from Dushanbe. I build responsive interfaces with HTML, CSS, and JavaScript, and develop web apps with React and Next.js. I also build APIs with Node.js and integrate databases. You can see my projects below.",
+    "qrButton": "QR Code"
+  },
+  "Sites": {
+    "title": "Links",
+    "site1Title": "Tracker — task and project management",
+    "site1Desc": "Interactive tracker for managing tasks, projects, and work statuses.",
+    "site2Title": "DevAtlas — practical learning platform",
+    "site2Desc": "Online platform with lessons and hands-on programming exercises.",
+    "site3Title": "Karapuz — kids online store",
+    "site3Desc": "Online store for kids products with catalog, filters, and easy browsing.",
+    "site4Title": "Fastcart — e-commerce web app",
+    "site4Desc": "E-commerce web app with product catalog, search, and shopping cart."
+  },
+  "Verify": {
+    "title": "Verified Accounts"
+  },
+  "Interests": {
+    "title": "Interests"
+  }
+}
