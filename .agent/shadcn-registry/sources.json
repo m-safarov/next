@@ -1,0 +1,87 @@
+[
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/button.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "9ba7e870178813f0552b818a913a2792fb500c779e36395740b4973e3025d427"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/card.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "e73e3fe00ab2e14c4db1dccb1ff5c67041a94c0926ac3216c1dc6dd6dee9d7e0"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/label.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "89b01e14fd39dceece9fa421e71e78ea83286bd43a2ca1c2f55d2e8d3958fff2"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/badge.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "ccc20021cdcbf0fb23c0d4d28f1da4adde8e51ba59f4b11dd2722ed97a5ee3a4"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/table.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "054c89df40058a96723c9ed8cde6308e738f3a303fd19301ce94ade032306b60"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/input.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "bbad1bba130ac9750a61844eeb8f043e8a710846e07689fa85398b80a46c2741"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/textarea.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "8f01f6bc4ee556263bae7644e8b527022fa77ff203f33a258bb47142ef7d9c81"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/skeleton.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "85692a09912f518ffd64c540dfcf098fe748a807baf288c107cf8126496cf886"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/alert.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "0799cfc29a481568f6e9b48e96518a446032350dec576bfe31b7f67b4b262028"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/empty.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "e89ffe0fc2969956f6e1d601bd3f00b068600ac08e31590f65344e79ff242230"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/button-group.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "da9bceac03af172022b214f89561b2bf9e0cccac63d46cfe2e1c9f2c8e6792e9"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/item.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "b79b444ed0f4afd1ca7b3bbaf02996d6a1909791af264358f2cbb51625803030"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/select.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "425e9b0a28b72617f18fabd75384050113295b88e7ba01c35bede2c72bd5d476"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/dialog.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "40fc321d25eb9590d07db54b00d9bc1a74274a549aa06d5915a34ba302ed8b94"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/field.json",
+    "version": "base-nova 2026-12-12",
+    "sha256": "586110f5563cbb5dc0929207ee34361f1349cf2f816465799c60b98821e4cedc"
+  },
+  {
+    "url": "https://ui.shadcn.com/r/styles/base-nova/alert-dialog.json",
+    "version": "2026-12-12",
+    "sha256": "974543244faee02eb4ea40264b7e0bbda2b01c3f2c369de965d2ac771c57a8af"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/shadcn-ui/ui/main/LICENSE.md",
+    "version": "2026-12-12",
+    "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+  }
+]

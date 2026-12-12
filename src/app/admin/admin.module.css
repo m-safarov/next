@@ -1,0 +1,245 @@
+.admin { max-width: 1180px; width: 94%; margin: auto; padding: 32px 0 80px; display: grid; gap: 26px; grid-template-columns: minmax(0,1fr) }
+.bar, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+.bar { justify-content: space-between }
+
+.admin h1, .login h1 { font-weight: 750; font-size: clamp(1.6rem,3vw,2.5rem); line-height: 1.12; letter-spacing: -.03em }
+
+.admin h2, .panel h2 { font-size: 1.35rem; font-weight: 700 }
+.admin p, .panel p { color: #bec1cb }
+.filters, .panel { display: grid; gap: 14px; padding: 20px; background: linear-gradient(140deg,#22242efa,#14151cf7); box-shadow: inset 0 1px #ffffff08, 0 20px 40px #03030420; border: 1px solid #32343e; border-radius: 20px }
+.filters { grid-template-columns: 1.4fr 1fr 1fr .85fr 1.7fr }
+.filters > div, .panel label, .field { display: grid; min-width: 0; gap: 6px; font-size: .82rem; color: #c2c3cb }
+.panel :is(input, textarea) { border: 1px solid #444550; color: white; background: #101116; width: 100%; min-width: 0; font-size: 1rem; padding: 10px; border-radius: 10px }
+.secondary, .danger { padding: 9px 14px; color: white; border-radius: 10px; background: #262833; font-weight: 550; font-size: .9rem; transition: background .2s }
+.danger { color: #ff9f91 }
+.secondary:hover, .danger:hover { background: #383b4a }
+.table { border-collapse: collapse; font-size: .94rem; text-align: left; font-variant-numeric: tabular-nums }
+.table th, .table td { padding: 12px; border-bottom: 1px solid #30313d }
+.table th { color: #bec1cb; font-weight: 500; font-size: .85rem; background: #191b23 }
+.table td:last-child { text-align: right }
+.table [role=status] { color: #77dfc6 }
+.table td[data-type=vip] { color: #ffc16d }
+.table tr:hover { background: #191a22 }
+.popup { width: min(92vw,430px); background: transparent; color: white; max-height: 90dvh; overflow: auto; margin: auto; border-radius: 20px }
+.popup { position: fixed; z-index: 51; inset: 0; height: fit-content }
+.overlay { position: fixed; inset: 0; z-index: 50 }
+.overlay { background: #060710b8; backdrop-filter: blur(6px) }
+.panel [role=alert] { color: #ffab9d }
+@media (max-width: 880px) {
+ .filters { grid-template-columns: repeat(2,minmax(0,1fr)) }
+ .filters > div:last-child { grid-column: 1 / -1 }
+ .table, .table tbody { display: block }
+ .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%) }
+ .table tr { display: grid; grid-template-columns: repeat(3,1fr); align-items: center; gap: 6px; border-bottom: 1px solid #30313d; padding: 14px 0 }
+ .table td { border: none; padding: 0; font-size: .88rem }
+ .table td[data-label]::before { content: attr(data-label) " " }
+ .table td:last-child { grid-column: 1 / -1 }
+}
+
+/* Cinema controls */
+.inventory, .bookings { display: grid; grid-template-columns: minmax(0,1fr); gap: 22px }
+.admin header { padding-bottom: 24px; border-bottom: 1px solid #ffffff17 }
+.admin .actions { gap: 9px }
+.live, .tabs, .tabs a, .scene span { display: flex; align-items: center; gap: 9px }
+.live { font-size: .82rem; color: #c5c7d2 }
+.live::before, .table td[data-booked]::before { content: ""; display: inline-block; width: 7px; height: 7px; background: #65ebbc; border-radius: 50%; box-shadow: 0 0 0 4px #65ebbc12 }
+.table td[data-booked]::before { margin-right: 9px }
+.table td[data-booked=true]::before { background: #9295a8; box-shadow: 0 0 0 4px #9295a812 }
+.table td:first-child { color: #bec1cd }
+.table td:nth-child(5) { font-weight: 700 }
+.tabs { gap: 20px; border-bottom: 1px solid #ffffff1c }
+.tabs a { font-weight: 700; color: #bec1cd; padding: 0 2px 15px; border-bottom: 2px solid transparent }
+.tabs a[aria-current=page] { color: #fff; border-color: var(--accent) }
+.tabs a[aria-current=page] i { color: var(--accent) }
+.tabs span { font-size: .74rem; background: #ff67451c; padding: 3px 9px; border-radius: 20px; color: #ff9b83 }
+.bookings article { display: grid; align-items: center; gap: 20px; grid-template-columns: 1fr 1fr auto; padding: 22px; background: linear-gradient(125deg, #20222b, #15161d); border-radius: 18px; border: 1px solid #363840 }
+.bookings strong { font-size: 1.14rem; font-weight: 760 }
+
+.bookings small { display: block; margin-top: 8px; color: #adb1bc; overflow-wrap: anywhere }
+.admin h2, .bookings strong { overflow-wrap: anywhere }
+.inventory .actions > button { font-size: .9rem; padding: 9px 14px }
+
+/* Login */
+.login {
+  isolation: isolate;
+  overflow: clip;
+  color: #fafafa;
+  color-scheme: dark;
+  position: relative;
+  min-height: 100dvh;
+  padding: 0 6vw 7vh;
+  display: grid;
+  grid-template-columns: 1fr min(43vw,455px);
+  grid-template-rows: auto 1fr;
+  gap: 5vh 24px;
+  align-items: center;
+  background: #0c0d11;
+}
+.login::before, .login::after { position: absolute; inset: 0; content: ""; z-index: -1 }
+.login::before { right: 19%; background: #483126 url("https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg") center / cover no-repeat }
+.login::after { background: linear-gradient(90deg, #090a101f 28%, #0c0d11 81%), linear-gradient(0deg, #0c0d11f7, transparent 54%, #08090fa8) }
+.login header { grid-column: 1 / -1; min-height: 88px }
+.scene { align-self: end }
+.scene strong { display: block; font-size: clamp(60px,9vw,150px); font-weight: 800; letter-spacing: -.07em; line-height: 1.04 }
+.scene span { font-size: .9rem; font-weight: 650; letter-spacing: .035em }
+.scene i { color: var(--accent) }
+.signin { display: grid; gap: 19px; padding: clamp(25px,3vw,44px); border-radius: 28px; border: 1px solid #ffffff24; box-shadow: 0 24px 80px #03030855, inset 0 1px #ffffff0b; background: linear-gradient(140deg,#2d2b2c95,#13151cef 80%); backdrop-filter: blur(25px) }
+.signin h1 { font-size: clamp(1.85rem,2.85vw,2.5rem); margin-bottom: 8px }
+.kicker { letter-spacing: .12em; text-transform: uppercase; font-size: .72rem; font-weight: 800; color: #ff967e }
+.signin label { display: block; font-size: .9rem; font-weight: 650 }
+.signin input { display: block; height: 50px; margin-top: 8px; background: #080a1085; border: 1px solid #ffffff38; font-weight: 500; width: 100%; border-radius: 12px; padding-inline: 14px; font-size: 1rem }
+.password { position: relative }
+.password input { padding-right: 50px }
+.password button { position: absolute; right: 4px; bottom: 3px; color: #bec1cd; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px }
+.password button:hover { background: #ffffff15 }
+.signin [role=alert] { color: #ffa58c }
+.home { color: #cdced6; font-size: .9rem; text-align: center }
+.home:hover { color: #fff }
+@media (max-width: 760px) {
+  .login { grid-template-columns: minmax(0,1fr); padding: 0 5vw 22px; gap: 20px; grid-template-rows: auto minmax(50px,1fr) auto }
+  .login::before { right: 0; bottom: 35%; background-position: center 35% }
+  .login::after { background: linear-gradient(0deg,#0c0d11 35%, #0c0d110e 70%, #0c0d1199) }
+  .login header { min-height: 68px }
+  .scene strong { font-size: 2.9rem }
+  .scene span { display: none }
+  .signin { gap: 15px; width: min(100%,445px); justify-self: center; padding: 22px }
+  .signin h1 { font-size: 1.75rem }
+  .login .kicker { font-size: .65rem }
+  .bookings article { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .admin { gap: 19px; padding-top: 18px }
+  .tabs { gap: 12px; align-items: flex-end }
+  .tabs a { gap: 5px; font-size: .83rem; flex-wrap: wrap }
+  .filters { padding: 12px; gap: 10px }
+  .admin .actions { gap: 6px }
+  .admin .actions button:not([role=combobox]) { padding: 9px; font-size: .8rem }
+}
+
+.summary { display: grid; gap: 6px; justify-items: end; font-variant-numeric: tabular-nums }
+.summary span { border-radius: 100px; padding: 4px 10px; font-size: .8rem; font-weight: 700; color: #8ce7c5; background: #2cb48620 }
+.summary b { color: white; letter-spacing: .08em }
+.login .bar :global(.brand), .login .bar :global(.locale) { color: white }
+.signin input { transition: border-color .2s, background .2s, box-shadow .2s }
+.signin input:focus { border-color: #ff896f; background: #0b0c12; box-shadow: 0 0 0 4px #ff67451f; outline: none }
+.signin > button i { transition: transform .28s }
+.signin > button:hover i { transform: translateX(3px) }
+
+@keyframes appear {
+  from { opacity: .25; transform: translateY(12px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@keyframes zoom {
+  from { transform: scale(1.035) }
+  to { transform: scale(1) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .login::before { transform-origin: 48% 42%; animation: zoom 4s ease-out }
+  .signin, .scene { animation: appear .55s ease-out }
+  .popup, .bookings article { animation: appear .24s ease-out }
+}
+@media (max-width: 760px) {
+  .summary { justify-items: start }
+}
+
+:global(html[data-theme="light"]) .admin,
+:global(html[data-theme="light"]) .panel {
+  color: #1c1c25;
+  color-scheme: light;
+}
+:global(html[data-theme="light"]) .admin header,
+:global(html[data-theme="light"]) .tabs,
+:global(html[data-theme="light"]) .table :is(tr,th,td) { border-color: #d9d9e0 }
+:global(html[data-theme="light"]) .admin :global(.brand),
+:global(html[data-theme="light"]) .admin :global(.locale),
+:global(html[data-theme="light"]) .summary b,
+:global(html[data-theme="light"]) .tabs a[aria-current=page] { color: #161720 }
+:global(html[data-theme="light"]) .admin p,
+:global(html[data-theme="light"]) .admin :is(.live,small),
+:global(html[data-theme="light"]) .tabs a,
+:global(html[data-theme="light"]) .table td:first-child,
+:global(html[data-theme="light"]) .panel :is(label,p),
+:global(html[data-theme="light"]) .filters > div { color: #505368 }
+:global(html[data-theme="light"]) .filters,
+:global(html[data-theme="light"]) .bookings article,
+:global(html[data-theme="light"]) .panel { background: #fff; border-color: #dfe0e7; box-shadow: 0 12px 40px #1619260a }
+:global(html[data-theme="light"]) .panel :is(input,textarea) {
+  color: #151622; background-color: #fafafe; border-color: #cacbd6
+}
+:global(html[data-theme="light"]) .table th,
+:global(html[data-theme="light"]) .table tr:hover { color: #333846; background: #ececf3 }
+:global(html[data-theme="light"]) .table [role=status],
+:global(html[data-theme="light"]) .summary span { color: #076446 }
+:global(html[data-theme="light"]) .table td[data-type=vip] { color: #8b4e08 }
+:global(html[data-theme="light"]) .tabs span,
+:global(html[data-theme="light"]) .panel [role=alert] { color: #972c1a }
+:global(html[data-theme="light"]) .secondary { color: #212330; background: #e6e8ef }
+:global(html[data-theme="light"]) .secondary:hover { background: #d8dce6 }
+:global(html[data-theme="light"]) .danger { color: #a22319; background: #ffe8e5 }
+:global(html[data-theme="light"]) .danger:hover { background: #ffd0c9 }
+
+.admin { --surface: #17191f; --border: #30333e; --dim: #bdc1cb; --ink: #ff9b83 }
+.admin > header { padding-bottom: 18px }
+.tabs { align-items: stretch; gap: clamp(12px,3vw,36px) }
+.tabs a { align-items: center; flex-wrap: nowrap; min-width: 0; transition: color .2s, border-color .2s }
+.tabs a:hover { color: var(--ink) }
+.tabs a[aria-current=page] i, .inline, .kicker i { color: var(--ink,var(--accent)) }
+.hint { color: var(--dim); font-size: .75rem }
+.danger:disabled { opacity: .55 }
+.filters > div { min-width: 0; align-content: start }
+.filters [role=combobox], .field [role=combobox] { min-width: 0; width: 100% }
+.sessionList { display: grid; gap: 8px }
+.sessionList a {
+  display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: center; gap: 12px;
+  background: var(--surface); padding: 18px; border-radius: 14px; border: 1px solid var(--border)
+}
+.sessionList a:hover { border-color: var(--accent) }
+.sessionList i { color: var(--ink) }
+.removed { text-decoration: line-through }
+.search { color: inherit; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); padding: 14px 18px; min-width: 0 }
+.inline { display: inline-flex; gap: 8px; align-items: center; font-size: .87rem; font-weight: 700; margin-top: 8px }
+.workbench { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px }
+.preview, .plan { min-width: 0; border: 1px solid var(--border); border-radius: 20px; background: var(--surface) }
+.preview { position: relative; min-height: 300px }
+.preview [data-viewer]:not(:fullscreen) { margin: 0; height: 100%; border-radius: inherit; box-shadow: none }
+.plan { display: grid; gap: 7px; padding: clamp(12px,1.5vw,20px); align-content: center }
+.plan > p, .plan [role=status] { font-size: .83rem; margin-top: 6px }
+.plan [role=status] { color: #49bc92 }
+.legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; font-size: .76rem }
+.legend span:before { display: inline-block; background: #86baff; margin-right: 6px; width: 10px; height: 10px; border-radius: 3px; content: "" }
+.legend span:nth-child(2):before { background: #eeb354 }
+.legend span:last-child:before { background: #747983 }
+.screen { width: 84%; margin: 6px auto 0; text-align: center; font-size: .7rem; letter-spacing: .13em; border-top: 2px solid #86baff; background: linear-gradient(#86baff24,transparent); color: var(--dim); padding: 6px }
+.seats { display: flex; gap: clamp(3px,.45vw,7px); align-items: center; min-width: 0 }
+.seats span { width: 12px; color: var(--dim); font-size: .73rem }
+.seats button { flex: 1; height: 35px; min-width: 0; border: 1px solid #7ba2dc; border-bottom-width: 3px; border-radius: 8px; background: #25426a; color: #fff; font-size: .78rem; font-weight: 750 }
+.seats button[data-category=vip] { background: #64451d; border-color: #dba551 }
+.seats button[data-booked=true] { background: #30313b; border-color: #61636f; color: #cccdd5 }
+.seats button i { font-size: .62rem; margin-right: 2px }
+.seats button:hover { border-color: white }
+.seats button[aria-pressed=true] { color: #180700; background: var(--accent); border-color: #ffa993 }
+.selected { padding-top: 12px; margin-top: 6px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: .87rem; overflow-wrap: anywhere }
+.selected button { padding: 11px; font-size: .83rem }
+:global(html[data-theme="light"]) .admin { --surface: white; --border: #d7d9e4; --dim: #525a6f; --ink: #a42b10 }
+:global(html[data-theme="light"]) .field { color: #333846 }
+.kicker, .home { display: flex; align-items: center; gap: 10px }
+.kicker i { font-size: 1.15rem }
+.home { justify-content: center }
+.signin { background: linear-gradient(145deg, #36343a9e, #14161de8 66%); border-top-color: #ffffff42 }
+.signin > button { margin-top: 6px }
+.password i { font-size: 1rem }
+@media(max-width: 920px) {
+  .workbench { grid-template-columns: minmax(0,1fr) }
+  .preview { min-height: 230px }
+  .preview [data-viewer]:not(:fullscreen) { height: clamp(230px,55vw,360px) }
+  .sessionList a { font-size: .87rem; grid-template-columns: 1fr auto }
+}
+@media(max-width: 490px) {
+  .tabs { gap: 10px; justify-content: space-between }
+  .tabs a { font-size: .78rem; padding-inline: 0; gap: 4px }
+  .tabs a i { display: none }
+  .tabs span { padding-inline: 5px }
+  .seats button { height: 32px; font-size: .71rem }
+  .seats button i { font-size: .52rem }
+  .selected { flex-wrap: wrap }
+  .sessionList a { padding: 12px; font-size: .77rem; gap: 6px }
+  .sessionList i { justify-self: end }
+}

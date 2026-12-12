@@ -1,0 +1,23 @@
+[
+  {
+    "name": "class-variance-authority",
+    "url": "https://registry.npmjs.org/class-variance-authority/-/class-variance-authority-0.7.1.tgz",
+    "version": "0.7.1",
+    "integrity": "sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==",
+    "sha256": "a8bcf3309162b18c914f4f2440d0a5b176e3735e0787108b3be2d4ae7f470611"
+  },
+  {
+    "name": "clsx",
+    "url": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+    "version": "2.1.1",
+    "integrity": "sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==",
+    "sha256": "6320104b491ca645120e8f99589ce663ff1fb337ba80066719a011bd95320303"
+  },
+  {
+    "name": "tailwind-merge",
+    "url": "https://registry.npmjs.org/tailwind-merge/-/tailwind-merge-3.7.3.tgz",
+    "version": "3.7.3",
+    "integrity": "sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==",
+    "sha256": "c57a257c8b3e583e33cd72447c3b09188614fa3a72be245d4ddc3a9e6dcd7313"
+  }
+]

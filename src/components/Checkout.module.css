@@ -1,0 +1,106 @@
+.overlay { position:fixed; inset:0; z-index:70; background:#040715c7; backdrop-filter:blur(12px) }
+.checkout {
+  position:fixed; inset:0; z-index:71; display:flex; flex-direction:column;
+  align-items:center; overflow-y:auto; overscroll-behavior:contain; padding:20px 10px;
+  font-family:Arial,"Segoe UI",sans-serif; color:#1a3b5d; color-scheme:light; outline:none
+}
+.wrapper { position:relative; flex:none; margin:auto; width:min(100%,540px); animation:open .42s ease-out }
+.title { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.close { position:absolute; right:0; top:0; padding:8px; border-radius:50%; background:#232536cc; color:white; z-index:5 }
+.card {
+  display:block; width:min(83%,410px); aspect-ratio:430/270; margin:auto; position:relative;
+  color:white; font-family:"Courier New",monospace; text-shadow:0 2px 5px #050d1d88;
+  z-index:2; container-type:inline-size; text-align:left; border-radius:16px
+}
+.front,.back {
+  position:absolute; inset:0; border-radius:4cqw; background:#1b3258 center/cover; overflow:hidden;
+  transform:perspective(1900px) rotateY(0deg); transition:transform .8s cubic-bezier(.71,.03,.56,.85);
+  backface-visibility:hidden; box-shadow:0 20px 45px -10px #0e2a5a99
+}
+.front:before,.back:before { content:""; position:absolute; inset:0; background:#05122c68; box-shadow:inset 0 0 0 1px #ffffff3a; border-radius:inherit }
+.back { transform:perspective(1900px) rotateY(-180deg) }
+.card[data-flipped=true] .back { transform:perspective(1900px) rotateY(0deg) }
+.card[data-flipped=true] .front { transform:perspective(1900px) rotateY(180deg) }
+.chip,.logo { position:absolute; background:center/contain no-repeat; height:17%; top:10%; width:14%; left:7% }
+.chip { background-image:url(/card/chip.png) }
+.logo { left:auto; right:7%; width:21% }
+.back .logo { top:auto; bottom:7% }
+.number { position:absolute; display:flex; justify-content:space-between; top:41%; left:7%; width:86%; font-size:6.1cqw; line-height:1.35 }
+.number>span:nth-child(4n+1):not(:first-child) { margin-left:4% }
+.number b,.card strong { display:block; font-weight:600; animation:roll .27s ease-out }
+.holder,.expires { position:absolute; bottom:9%; font-size:4.2cqw; line-height:1.35 }
+.card small { font-size:3cqw; opacity:.85 }
+.holder { left:7%; width:61% }
+.holder strong { text-overflow:ellipsis; overflow:hidden; white-space:nowrap; text-transform:uppercase }
+.expires { right:7%; width:16% }
+.focus { position:absolute; top:37%; left:4%; width:92%; height:21%; border:2px solid #fffc; background:#09152e42; opacity:0; transition:all .35s cubic-bezier(.71,.03,.56,.85); border-radius:6px }
+.focus[data-field=number] { opacity:1 }
+.focus[data-field=name] { opacity:1; top:68%; left:4%; height:27%; width:67% }
+.focus[data-field=expiry] { opacity:1; top:68%; left:74%; height:27%; width:22% }
+.band { position:absolute; top:11%; width:100%; height:19%; background:#070b16dc }
+.code { position:absolute; top:37%; left:5%; width:90%; text-align:right; font-size:4cqw }
+.code b { display:block; background:white; min-height:10cqw; padding:1cqw 3cqw; margin-top:1cqw; line-height:8cqw; color:#14243b; text-shadow:none; border-radius:5px; font-size:6cqw }
+.panel {
+  padding:148px 32px 27px; margin-top:-126px; border-radius:13px; background:white;
+  box-shadow:0 30px 60px #0409146b; font-size:14px; font-weight:550
+}
+.tools,.line,.row,.row fieldset>div { display:flex; align-items:center; gap:8px }
+.tools { margin-bottom:12px; font-size:12px; color:#4c6080 }
+.tools span,.line label { margin-right:auto }
+.tools button { width:20px; height:20px; flex:none; border-radius:50%; background:center/cover }
+.tools button[aria-pressed=true] { outline:2px solid #2364d2; outline-offset:2px }
+.line button { color:#175cbd; font-size:13px }
+.panel input {
+  display:block; height:46px; background:white; width:100%; font-size:17px; padding:0 13px; border:1px solid #ced6e0;
+  border-radius:6px; margin:5px 0 14px; color:#173754; transition:box-shadow .25s,border-color .25s
+}
+.panel input:focus { outline:none; border-color:#3d9cff; box-shadow:0 8px 18px -12px #2364d291 }
+.row { display:grid; grid-template-columns:2.4fr 1fr; gap:18px }
+.row fieldset { min-width:0 }
+.order { font-size:13px; margin-bottom:14px; line-height:1.5 }
+.order p { max-height:52px; overflow:auto; color:#506384 }
+.panel [role=alert] { color:#a12129; margin-bottom:8px }
+.pay { color:white; font-weight:600; width:100%; border-radius:6px; padding:15px; background:#2364d2; font-size:18px; box-shadow:3px 9px 20px #2364d247 }
+.pay:hover { background:#174fac }
+@keyframes open { from {opacity:0;transform:translateY(20px)} }
+@keyframes roll { from {opacity:0;transform:translateY(-9px)} }
+@media(max-width:570px){
+  .checkout { padding:12px 10px }
+  .panel { padding:calc(25vw + 16px) 17px 18px; margin-top:-25vw; font-size:13px }
+  .card { width:86% }
+  .row { gap:10px }
+  .close { top:-5px; right:-2px; padding:6px }
+  .panel input { height:42px; margin-bottom:11px; font-size:16px }
+  .pay { padding:13px }
+}
+@media(min-width:571px) and (max-height:785px) {
+  .card { width:332px }
+  .panel { margin-top:-104px; padding:120px 29px 21px }
+  .panel input { height:39px; margin-bottom:9px }
+}
+
+.row :global(.pick) {
+  min-height:44px; border:1px solid #ced6e0; background:#f9fbff; color:#183a61; border-radius:8px;
+  margin:5px 0 14px; padding:0 9px; font-size:15px
+}
+.promo {display:flex; align-items:center; gap:8px; margin-bottom:13px}
+.panel .promo input {margin:0; height:40px; min-width:0; font-size:14px; border-radius:9px}
+.promo button {background:#e5efff; color:#135abc; font-size:13px; font-weight:750; padding:0 14px; border-radius:9px; height:40px}
+.promo button:disabled {color:#55647f;background:#eef2f8}
+.coupon {display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-bottom:13px; padding:13px;
+  background:linear-gradient(123deg,#152644,#233657 62%,#493965); color:#ffcf88; border:1px solid #ffcb75;
+  font-weight:800; position:relative; overflow:hidden; border-radius:11px; box-shadow:0 8px 24px #102f5a35}
+.coupon b {color:#affcdb}
+.coupon del {margin-left:auto; color:#dae6ff; font-weight:500}
+@media(prefers-reduced-motion:no-preference){
+  .coupon {animation:redeem .78s cubic-bezier(.21,.95,.31,1.12)}
+  .coupon:after {content:""; position:absolute; inset:-30%; background:linear-gradient(115deg,transparent 40%,#ffffff80,transparent 60%); animation:flash 1.25s both}
+}
+@keyframes redeem {from {transform:perspective(720px) rotateX(-160deg) translateZ(48px) scale(.65); opacity:0}}
+@keyframes flash {from {transform:translateX(-90%)}to{transform:translateX(90%)}}
+@media(max-width:420px){.row :global(.pick){padding:0 5px;font-size:13px;gap:3px}.coupon{font-size:11px;gap:6px}}
+
+.success { display:grid; gap:16px; padding:44px 24px 24px; text-align:center; background:white; border-radius:18px }
+.success strong { color:#12624c; font-size:21px }
+.success b { font-size:26px }
+.success .pay { min-height:48px }
