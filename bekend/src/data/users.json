@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Mansur",
+    "age": 20,
+    "status": true,
+    "createdAt": "2026-12-15T08:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "Ali",
+    "age": 22,
+    "status": false,
+    "createdAt": "2026-12-15T09:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "name": "Ahmad",
+    "age": 23,
+    "status": true,
+    "createdAt": "2026-12-15T05:49:09.457Z"
+  },
+  {
+    "id": 4,
+    "name": "Ahmad",
+    "age": 23,
+    "status": true,
+    "createdAt": "2026-12-15T05:49:15.099Z"
+  }
+]
