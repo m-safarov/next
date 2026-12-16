@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "name": "Футболка Nike",
+    "price": 150,
+    "category": "Футболка",
+    "color": "Black",
+    "size": "XL",
+    "status": true
+  }
+]
